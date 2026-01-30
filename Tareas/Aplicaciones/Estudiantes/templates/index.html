@@ -1,0 +1,18 @@
+{% extends './plantilla.html' %}
+
+{% block contenido %}
+<div class="container p-4">
+    <h1>Lista de Estudiantes</h1>
+
+    <ul class="list-group">
+        {% for e in estudiantes %}
+            <li class="list-group-item">
+                {{ e.nombre }} - {{ e.edad }} - {{ e.email }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No hay estudiantes</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
+
