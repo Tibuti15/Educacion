@@ -1,0 +1,55 @@
+{% extends 'plantilla.html' %}
+
+{% block content %}
+<div class="container p-4">
+    <h2 class="mb-4">Registrar Estudiante</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text"
+                   name="nombre"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Apellido</label>
+            <input type="text"
+                   name="apellido"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email"
+                   name="email"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo de Matrícula</label>
+            <select name="tipo_matricula"
+                    class="form-select"
+                    required>
+                <option value="">Seleccione</option>
+                <option value="ORDINARIA">Ordinaria</option>
+                <option value="EXTRAORDINARIA">Extraordinaria</option>
+                <option value="ESPECIAL">Especial</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Guardar
+        </button>
+
+        <a href="{% url 'index' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+</div>
+{% endblock %}

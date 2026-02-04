@@ -1,0 +1,64 @@
+{% extends 'plantilla.html' %}
+
+{% block content %}
+<div class="container p-4">
+
+    <h1 class="mb-4">Lista de Entregas</h1>
+
+    <a href="{% url 'crear_entrega' %}" class="btn btn-primary mb-3">
+        + Nueva Entrega
+    </a>
+
+    <ul class="list-group">
+        {% for e in entregas %}
+            <li class="list-group-item d-flex justify-content-between align-items-center
+                {% if e.fuera_de_tiempo %} list-group-item-danger {% endif %}">
+
+                <div>
+                    <strong>{{ e.estudiante.nombre }} {{ e.estudiante.apellido }}</strong><br>
+                    <small class="text-muted">
+                        Curso: {{ e.tarea.curso }} <br>
+                        Tarea: {{ e.tarea.titulo }} <br>
+                        Entregado: {{ e.fecha_entrega|date:"d/m/Y H:i" }}
+                    </small>
+
+                    {% if e.fuera_de_tiempo %}
+                        <span class="badge bg-danger ms-2">Fuera de tiempo</span>
+                    {% else %}
+                        <span class="badge bg-success ms-2">A tiempo</span>
+                    {% endif %}
+                </div>
+
+                <div class="text-end">
+                    <a href="{{ e.archivo.url }}"
+                       target="_blank"
+                       class="btn btn-sm btn-info mb-1">
+                        Ver Archivo
+                    </a>
+
+                    <a href="{% url 'editar_entrega' e.id %}"
+                       class="btn btn-sm btn-warning mb-1">
+                        Editar
+                    </a>
+
+                    <form action="{% url 'eliminar_entrega' e.id %}"
+                          method="post"
+                          style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-sm btn-danger"
+                                onclick="return confirm('¿Eliminar esta entrega?');">
+                            Eliminar
+                        </button>
+                    </form>
+                </div>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-center">
+                No hay entregas registradas
+            </li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endblock %}

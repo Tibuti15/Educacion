@@ -1,0 +1,54 @@
+{% extends 'plantilla.html' %}
+
+{% block content %}
+<div class="container p-4">
+    <h2 class="mb-4">Editar Tarea</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Curso</label>
+            <input type="text"
+                   name="curso"
+                   class="form-control"
+                   value="{{ tarea.curso }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input type="text"
+                   name="titulo"
+                   class="form-control"
+                   value="{{ tarea.titulo }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea name="descripcion"
+                      class="form-control"
+                      rows="4"
+                      required>{{ tarea.descripcion }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fecha límite</label>
+            <input type="datetime-local"
+                   name="fecha_limite"
+                   class="form-control"
+                   value="{{ tarea.fecha_limite|date:'Y-m-d\\TH:i' }}"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Actualizar
+        </button>
+
+        <a href="{% url 'lista_tareas' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+</div>
+{% endblock %}

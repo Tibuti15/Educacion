@@ -75,8 +75,8 @@
             <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
                 <div class="navbar-nav mx-auto py-0">
                     <a href="{% url 'index' %}" class="nav-item nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
-                    <a href="" class="nav-item nav-link {% if 'about' in request.path %}active{% endif %}">About</a>
-                    <a href="" class="nav-item nav-link {% if 'courses' in request.path %}active{% endif %}">Courses</a>
+                    <a href="{% url 'lista_tareas' %}" class="nav-item nav-link {% if 'tareas' in request.path %}active{% endif %}">Tareas</a>
+                    <a href="{% url 'lista_entregas' %}" class="nav-item nav-link {% if 'courses' in request.path %}active{% endif %}">Entregas</a>
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
                         <div class="dropdown-menu m-0">
@@ -184,7 +184,34 @@
 
     <!-- Template Javascript -->
     <script src="{% static 'tema/Edukate-1.0.0/js/main.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     {% block extra_js %}{% endblock %}
 </body>
+{% if messages %}
+{% for mensaje in messages %}
+  <script>
+    //Swal.fire("SweetAlert2 is working!");
+    Swal.fire({
+      title: "CONFIRMACION",
+      text: "{{mensaje}}",
+      icon: "{{ mensaje.tags }}"
+    });
+  </script>
+{% endfor %}
+{% endif %}
+
+
+<style>
+.error{
+  color:red;
+  font-weight: bold;
+  
+}
+.form-control.error{
+  border: 1px solid red;
+  
+}
+</style>
+
 </html>
